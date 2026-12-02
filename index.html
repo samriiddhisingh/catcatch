@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Catnip Catch — a cute cat ball-catching game</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="stage" id="stage">
+      <canvas id="game"></canvas>
+
+      <header class="hud">
+        <div class="hud-block">
+          <span class="hud-label">Caught</span>
+          <span class="hud-value" id="score">0</span>
+        </div>
+        <div class="hearts" id="hearts" aria-label="Lives left">
+          <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6 3.9 12.5a5.2 5.2 0 0 1 7.4-7.3l.7.7.7-.7a5.2 5.2 0 0 1 7.4 7.3Z"/></svg></span>
+          <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6 3.9 12.5a5.2 5.2 0 0 1 7.4-7.3l.7.7.7-.7a5.2 5.2 0 0 1 7.4 7.3Z"/></svg></span>
+          <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6 3.9 12.5a5.2 5.2 0 0 1 7.4-7.3l.7.7.7-.7a5.2 5.2 0 0 1 7.4 7.3Z"/></svg></span>
+        </div>
+        <div class="hud-block hud-right">
+          <span class="hud-label">Best</span>
+          <span class="hud-value hud-best" id="best">0</span>
+        </div>
+      </header>
+
+      <div class="overlay" id="overlay">
+        <div class="panel" id="menu-panel">
+          <div class="cat-mark" aria-hidden="true">🐱</div>
+          <h1>Catnip Catch</h1>
+          <p>Help Mochi catch the falling balls in the basket. Drop three and the catnap is over!</p>
+          <button class="btn" id="start-btn" type="button">Start catching</button>
+          <p class="controls">Move with your mouse, drag, or use <kbd>←</kbd> <kbd>→</kbd></p>
+        </div>
+
+        <div class="panel hidden" id="over-panel">
+          <div class="cat-mark" aria-hidden="true">😿</div>
+          <h2>Catnap time</h2>
+          <p class="score-line">You caught <strong id="final-score">0</strong> balls</p>
+          <p class="best-line">Best: <strong id="final-best">0</strong><span class="new-best hidden" id="new-best">new best!</span></p>
+          <button class="btn" id="again-btn" type="button">Play again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
